@@ -10,7 +10,7 @@
 3. KMP 与 Manacher 的 `#include` 之后逐字保留原文件，连完整 main 和输出形式一起保留。
    若原写法有适用前提，就注明前提；不替换其拼接串、哨兵或匹配流程。
 4. 新增算法的注释说明最小调用示例、参数、返回结果、关键变量、主要步骤和清空方式，直接进入打印版。
-5. 每次修改后更新测试与 PDF，不能只改 cpp 留下过期纸质版本。
+5. 修改模板时同步必要的目录说明，记录打印版是否需要更新。日常整理不自动运行测试、对拍或正确性检查。手册按需生成。
 
 ## 源码来源与风格
 
@@ -53,25 +53,17 @@
 不加入网络流、2-SAT、树链剖分、AC 自动机、SAM、SA；一般图带花树草稿未当成已掌握的可靠模板收入。
 已有 Kruskal 不再重复加入 Prim；凸包独立归几何，没有凑一个杂项目录。
 
-## 验证与增量维护
+## 日常维护和打印
+
+新增模板时，在对应分类放一个 cpp，在 `catalog.json` 登记信息。算法的正确性由我自己在需要时去 OJ 确认。刷题、复题、写题解、改模板和同步都不以跑测试为前提。
+
+需要重新打印时，`build_pdf.py` 读取已有 cpp 生成 A4 手册、目录、页码和书签。只生成手册可单独运行下列命令。
 
 ```bash
-python3 template/validate.py
 python3 template/build_pdf.py
-python3 template/check_pdf.py
 ```
 
-使用 C++17；`validate.py` 默认用 PATH 中的 `g++`，也可传 `--cxx '编译器路径'`，或设置 `CXX`。本版不需要更宽整数扩展。
-每份片段用 `-fsyntax-only` 独立编译；KMP、Manacher 运行原程序样例，图论恢复版运行随机对拍，其他新增模板提供语法检查和代码内调用说明。
-随机种子固定为 20260906，基准包括朴素数组、穷举、传递闭包、删除点/边后的连通分量等。
-测试只覆盖模板注明的合法输入范围，不能把超范围成功当成支持承诺。
-KMP/Manacher 测试直接运行原程序；本次最终检查另用 `tools/tests/template/final_audit.py` 对全部 42 个模板进行对拍和边界验证，并检查两份字符串程序与原文件逐字一致。
-结果及源码哈希见 `validation_report.json`。这不是形式化证明，没有宣称执行过 ASan/UBSan。
-
-新增模板时，在对应分类放一个 cpp，在 `catalog.json` 登记信息，并为 `validate.py` 增加验证。
-cpp 是唯一代码来源；`build_pdf.py` 读取现有文件生成 A4、目录、页码和书签，不重新生成算法代码。
-`check_pdf.py` 核查页码链接、所有代码行、页面边界、字体嵌入和测试/PDF/源码哈希一致。
-重新生成后仍需用 Poppler 渲染并检查实际分页。中间文件放 `tools/tests/template/.work/`（已 gitignore）。
+旧的 `validate.py`、`check_pdf.py`、历史清单和报告保留作参考，部分依赖原来的本地材料。它们不属于日常技能流程，也不代表本轮的在线评测结果。
 
 Python 依赖在 `requirements.txt`。打印字体默认取 `TEMPLATE_FONT_DIR`（默认 `C:/Windows/Fonts`）下的 Consolas 与 SimSun；其他系统用 `TEMPLATE_CODE_FONT`、`TEMPLATE_CODE_BOLD_FONT`、`TEMPLATE_CJK_FONT` 指到实际字体文件。
 

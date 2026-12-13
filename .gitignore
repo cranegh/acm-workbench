@@ -18,3 +18,6 @@ __pycache__/
 
 # Local Competitive Programming Helper test data
 .cph/
+
+# Personal questions, mistakes, exported notes and review sessions
+/review/local/
