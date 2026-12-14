@@ -31,11 +31,12 @@
   },
   {
     "path": "00_base/binary_search.cpp",
-    "title": "整数二分",
-    "use": "寻找最后一个不满足 check 的整数",
-    "cost": "O(log 区间长度) 次 check",
+    "title": "整数二分与最大平均值",
+    "use": "整数二分边界；长度至少 d 的最大平均子段",
+    "cost": "整数 O(log 区间长度) 次判定；平均值 O(80n)",
     "sources": [
-      "solutions/fjcpc_b.cpp"
+      "solutions/fjcpc_b.cpp",
+      "contest/school-20261115/E.cpp"
     ],
     "note": "0<=l<r，l+r 不溢出；check 先假后真，端点为假/真哨兵",
     "level": "常用",
@@ -107,10 +108,11 @@
   {
     "path": "01_data_structure/fenwick.cpp",
     "title": "树状数组",
-    "use": "单点加、前缀和、区间和",
+    "use": "单点加、区间和、离散值域频数",
     "cost": "修改/查询 O(log n)",
     "sources": [
-      "solutions/P_3368_模板_树状数组_2.cpp"
+      "solutions/P_3368_模板_树状数组_2.cpp",
+      "solutions/Subsegment_Sum_Finder.cpp"
     ],
     "note": "n<N；update 的 x 必须>=1；普通版和差分版不能混用",
     "level": "常用",
@@ -208,9 +210,12 @@
   {
     "path": "02_graph/bfs.cpp",
     "title": "BFS",
-    "use": "无权图最短距离",
-    "cost": "O(n+m)",
-    "sources": [],
+    "use": "无权图最短距离、无权树直径",
+    "cost": "O(n+m)，树上 O(n)",
+    "sources": [
+      "solutions/Tree_Diameter.cpp",
+      "solutions/Diameter_Endpoint_Colors.cpp"
+    ],
     "note": "1-index，n<N；不可达为 -1；多测清空 g[1..n]",
     "level": "常用",
     "origin": "按个人风格补充",
@@ -470,10 +475,11 @@
   {
     "path": "04_math/combination.cpp",
     "title": "组合数",
-    "use": "阶乘与快速幂逆元求组合数",
+    "use": "组合数、前缀非负路径计数（反射原理）",
     "cost": "预处理 O(n)，查询 O(log MOD)",
     "sources": [
-      "solutions/求组合数.cpp"
+      "solutions/求组合数.cpp",
+      "solutions/P_1641_SCOI_2010_生成字符串.cpp"
     ],
     "note": "先 init(最大 n)，0<=n<N 且 n<MOD；保留原 inv 快速幂和单次求逆",
     "level": "常用",

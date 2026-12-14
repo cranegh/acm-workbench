@@ -6,10 +6,14 @@
     "42/42 independent C++17 syntax checks",
     "KMP original program samples",
     "Manacher original program samples",
-    "historical graph randomized differential test: PASS",
-    "no __int128/int128 in template sources"
+    "historical graph randomized differential test: SKIP (test source missing)",
+    "no __int128/int128 in template sources",
+    "tree_diameter: 500 random trees, a 200000-vertex chain, and existing BFS interface",
+    "ballot: 14641 (up, down) pairs checked against dynamic programming",
+    "max_average: 7605 random cases, 6 boundary cases, 100 existing binary-search interface cases",
+    "count_values: 900 subarray-sum and 900 inversion-count cases, extreme values and existing Fenwick interface"
   ],
-  "method": "Focused regression tests plus graph restoration differential suite. New snippets are syntax-checked; run them against problem-specific constraints before contest use.",
+  "method": "42 independent C++17 syntax checks, original KMP and Manacher samples, and targeted checks of the four updated templates.",
   "files": [
     {
       "path": "00_base/main.cpp",
@@ -23,7 +27,7 @@
     },
     {
       "path": "00_base/binary_search.cpp",
-      "sha256": "6d32e08834e51e14ee2114aed475936780eea188e05202fb8973360efcfdde30",
+      "sha256": "41ec6ea88f99d44329abaf5f9cab53a5fd1c280b950081848e51f0a94d65e940",
       "compile": "PASS"
     },
     {
@@ -48,7 +52,7 @@
     },
     {
       "path": "01_data_structure/fenwick.cpp",
-      "sha256": "c0f855230f407f9c944925a32b2c2f9719876570d1ed061e2dc3f8a2447c7150",
+      "sha256": "fa16a8de1d7bbae962f1dffe737ac071fd1ba9680dac55efbc3045894360e455",
       "compile": "PASS"
     },
     {
@@ -83,7 +87,7 @@
     },
     {
       "path": "02_graph/bfs.cpp",
-      "sha256": "511a131bcc97ba84d2e7e12f2c037b801b980465235631900a6d02cd46653b0e",
+      "sha256": "c0958a0078bb8c41261b2db187973c4501c1093eab95d967404d7c65a41094d7",
       "compile": "PASS"
     },
     {
@@ -183,7 +187,7 @@
     },
     {
       "path": "04_math/combination.cpp",
-      "sha256": "9107c199c36cfbf059665acc3c4f340f31cee294c9696d72d2d61fab6737ac81",
+      "sha256": "128e73eef0e5df3840a087423ad39707818790e0373cd4fcc6d2cdce02d1261c",
       "compile": "PASS"
     },
     {
@@ -221,5 +225,8 @@
       "sha256": "e1c59ad63917b582b7aa8f69e4bb169b8cf38ba65e7ac8ce0d7bb9a13b82b78d",
       "compile": "PASS"
     }
-  ]
+  ],
+  "prior_run": {
+    "historical_graph_differential_test": "PASS on the previous template revision; test source unavailable in this run"
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "status": "PASS",
-  "pages": 33,
+  "status": "PASS_WITH_SKIPS",
+  "pages": 35,
   "template_count": 42,
   "checks": [
     "A4 page size",
@@ -9,8 +9,13 @@
     "42 clickable TOC destinations",
     "source code lines in order",
     "source/test/PDF SHA-256 match",
-    "embedded TrueType fonts",
-    "747 original source hashes unchanged"
+    "embedded TrueType fonts"
   ],
-  "visual_review": "Separate rendered-page inspection required; this script does not replace it."
+  "skipped": [
+    "747 original source hashes: all original inventory paths are absent from the current checkout"
+  ],
+  "prior_run": {
+    "original_source_hashes": "747/747 PASS when the archived paths were present"
+  },
+  "visual_review": "Inspected rendered layouts for all 35 pages. Checked updated binary search, Fenwick, BFS, and combination sections on pages 4, 6, 13, and 31."
 }

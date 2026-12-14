@@ -32,3 +32,14 @@ void bfs(int n, int st){
         }
     }
 }
+
+// 连通无权树，1<=n<N，边双向加入 g，换树前清空旧邻接表。
+// auto [a,b] = tree_diameter(n); 长度是 d[b]（边数），d[] 以 a 为起点。
+// 单点返回 {1,1}。两遍队列 BFS，O(n) 时间、O(n) 辅助空间。
+pair<int,int> tree_diameter(int n){
+    bfs(n,1);
+    int a = max_element(d+1,d+n+1)-d;
+    bfs(n,a);
+    int b = max_element(d+1,d+n+1)-d;
+    return {a,b};
+}

@@ -73,19 +73,19 @@ Python 依赖在 `requirements.txt`。打印字体默认取 `TEMPLATE_FONT_DIR`�
 
 - [比赛主程序](00_base/main.cpp)：多测入口。来源：[cf/cfcode/fjcpc_h.cpp](../solutions/fjcpc_h.cpp)。
 - [快速幂](00_base/fast_pow.cpp)：正模数下幂取模。来源：`P_1226_模板_快速幂.cpp`（本地 archive/oldcode/）。
-- [整数二分](00_base/binary_search.cpp)：寻找最后一个不满足 check 的整数。来源：[cf/cfcode/fjcpc_b.cpp](../solutions/fjcpc_b.cpp)。
+- [整数二分与最大平均值](00_base/binary_search.cpp)：整数二分找最后一个假位置，`max_average` 求长度至少为 d 的最大平均子段。来源：[整数二分](../solutions/fjcpc_b.cpp)、[最大平均值](../contest/school-20261115/E.cpp)。
 - [二维前缀和](00_base/prefix_sum_2d.cpp)：静态子矩形求和。来源：[luogu/P_2004_领地选择.cpp](../solutions/P_2004_领地选择.cpp)。
 - [二维差分](00_base/difference_2d.cpp)：离线矩形加，最终还原。来源：`【模板】二维前缀和.cpp`（本地 archive/oldcode/）。
 - [离散化](00_base/discretization.cpp)：值映射为有序编号。来源：[luogu/P_1955_NOI_2015_程序自动分析.cpp](../solutions/P_1955_NOI_2015_程序自动分析.cpp)。
 - [并查集](01_data_structure/dsu.cpp)：动态连通性。来源：[luogu/P_1955_NOI_2015_程序自动分析.cpp](../solutions/P_1955_NOI_2015_程序自动分析.cpp)。
-- [树状数组](01_data_structure/fenwick.cpp)：单点加、前缀和、区间和。来源：`P_3374_模板_树状数组_1.cpp`（本地 archive/oldcode/）。
+- [树状数组](01_data_structure/fenwick.cpp)：单点加、前缀和、区间和。来源：`P_3374_模板_树状数组_1.cpp`（本地 archive/oldcode/）。`count_values` 查询离散值域内的出现次数，用法见[区间子段和计数](../solutions/Subsegment_Sum_Finder.cpp)。
 - [线段树](01_data_structure/segment_tree.cpp)：单点赋值、区间和。来源：[luogu/P_3372_模板_线段树_1.cpp](../solutions/P_3372_模板_线段树_1__7c1012046e.cpp)。
 - [懒标记线段树](01_data_structure/lazy_segment_tree.cpp)：区间加、区间和。来源：[luogu/P_3372_模板_线段树_1.cpp](../solutions/P_3372_模板_线段树_1__7c1012046e.cpp)。
 - [赋值加法线段树](01_data_structure/lazy_assign_add_max.cpp)：区间赋值、区间加、区间最大值。来源：[luogu/P_1253_扶苏的问题.cpp](../solutions/P_1253_扶苏的问题.cpp)。
 - [ST 表](01_data_structure/sparse_table.cpp)：静态区间最大值。来源：按个人风格补充，含使用说明。
 - [单调栈](01_data_structure/monotonic_stack.cpp)：右侧第一个严格更大元素的位置。来源：`P_5788_模板_单调栈.cpp`（本地 archive/oldcode/）。
 - [单调队列](01_data_structure/monotonic_queue.cpp)：长度 k 的滑动窗口最小值。来源：`P_1886_模板_单调队列_滑动窗口.cpp`（本地 archive/oldcode/）。
-- [BFS](02_graph/bfs.cpp)：无权图最短距离。来源：按个人风格补充，含使用说明。
+- [BFS](02_graph/bfs.cpp)：无权图最短距离。`tree_diameter(n)` 用两遍 BFS 返回无权树的直径端点。两遍搜索的来源：[树直径](../solutions/Tree_Diameter.cpp)、[直径端点计数](../solutions/Diameter_Endpoint_Colors.cpp)。
 - [迭代 DFS](02_graph/dfs_order.cpp)：遍历、生成树父亲与逆序树 DP。来源：按个人风格补充，含使用说明。
 - [拓扑排序](02_graph/topo_sort.cpp)：有向图判环、DAG 处理顺序。来源：`B_3644_模板_拓扑排序_家谱树.cpp`（本地 archive/oldcode/）。
 - [Dijkstra](02_graph/dijkstra.cpp)：非负权单源最短路。来源：`P_3371_模板_单源最短路径_弱化版.cpp`（本地 archive/oldcode/）。
@@ -105,7 +105,7 @@ Python 依赖在 `requirements.txt`。打印字体默认取 `TEMPLATE_FONT_DIR`�
 - [埃氏筛](04_math/sieve.cpp)：筛出 2..n 所有素数。来源：`埃氏筛.cpp`（本地 archive/oldcode/）。
 - [试除分解质因数](04_math/factorization.cpp)：返回 {素因子,指数}。来源：[luogu/B_3716_分解质因子_3.cpp](../solutions/B_3716_分解质因子_3.cpp)。
 - [扩展欧几里得与逆元](04_math/exgcd_inverse.cpp)：ax+by=gcd(a,b)，一般模数逆元。来源：按个人风格补充，含使用说明。
-- [组合数](04_math/combination.cpp)：阶乘与快速幂逆元求组合数。来源：`求组合数.cpp`（本地 archive/oldcode/）。
+- [组合数](04_math/combination.cpp)：阶乘与快速幂逆元求组合数。来源：`求组合数.cpp`（本地 archive/oldcode/）。`ballot` 用反射原理统计前缀非负的走法，见[生成字符串](../solutions/P_1641_SCOI_2010_生成字符串.cpp)。
 - [01 背包](05_dp/knapsack_01.cpp)：容量至多 m 的最大价值。来源：`P_1048_NOIP_2005_普及组_采药.cpp`（本地 archive/oldcode/）。
 - [完全背包计数](05_dp/complete_knapsack.cpp)：每种体积无限次，恰好凑出 n 的组合数。来源：`P_1832_A_B_Problem_再升级.cpp`（本地 archive/oldcode/）。
 - [多重背包](05_dp/bounded_knapsack.cpp)：二进制拆分数量限制。来源：按个人风格补充，含使用说明。

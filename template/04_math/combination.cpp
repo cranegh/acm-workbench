@@ -34,3 +34,13 @@ ll c(ll n , ll m){
     return f[n]*inv(f[m])%MOD*inv(f[n-m])%MOD;
 }
 
+
+// up 次 +1、down 次 -1，从 0 出发且每个前缀和非负的排列数（模 MOD）。
+// up,down>=0，先 init(最大 up+down)，总步数小于 N 和 MOD，可复用阶乘表。
+// 把首次到达 -1 之前（含该步）的步子反向，非法走法对应 down-1 次下降。
+// init(6); ballot(3,2) 为 5；ballot(k,k) 为第 k 个 Catalan 数。
+ll ballot(int up, int down){
+    if(down>up) return 0;
+    int total = up+down;
+    return (c(total,down)-c(total,down-1)+MOD)%MOD;
+}
