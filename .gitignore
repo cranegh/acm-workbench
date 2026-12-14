@@ -1,7 +1,10 @@
 # Local editor settings
 .vscode/
+/.claude/settings.local.json
 
 # Build and Python cache files
+/solutions/.bin/
+/contest/*/.bin/
 *.o
 *.obj
 *.exe

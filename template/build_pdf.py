@@ -123,7 +123,7 @@ intro=[
     '基础速记：sum(l,r)=prefix[r]-prefix[l-1]；prefix[0]=0。',
     '一维差分：d[l]+=v，d[r+1]-=v；对 d 求前缀和还原。',
     'gcd：std::gcd(a,b)；lcm 先除再乘，注意乘积范围。',
-    '维护：编辑分类目录中的 cpp；同步 catalog.json，验证后重新生成 PDF。',
+    '修改模板后同步 catalog.json，需要打印时再生成手册。',
     '本册保留原变量与函数习惯；具体来源和修正记录见 template/README.md。',
 ]
 y0=TOP-140
